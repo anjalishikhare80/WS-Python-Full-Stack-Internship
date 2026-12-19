@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript String Operations</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f4f5f7;
+            font-family: Arial, sans-serif;
+        }
+
+        .main-title {
+            background-color: #212529;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-bottom: 25px;
+        }
+
+        .main-container {
+            max-width: 950px;
+            margin: 40px auto;
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        #inputpara {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        #result {
+            background-color: #6c757d;
+            color: white;
+            min-height: 55px;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            overflow-wrap: anywhere;
+        }
+
+        .operation-btn {
+            min-width: 135px;
+            margin: 5px;
+        }
+
+        .button-area {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="main-container">
+
+        <h2 class="main-title">Operation on String in JavaScript</h2>
+
+        <div class="row justify-content-center">
+            <div class="col-md-9">
+
+                <label for="inputpara" class="form-label fw-bold">Enter Your Paragraph</label>
+
+                <textarea class="form-control" id="inputpara" placeholder="Add paragraph here"></textarea>
+
+                <h5 class="mt-4">Result</h5>
+
+                <div id="result">
+                    Your result will appear here.
+                </div>
+
+            </div>
+        </div>
+
+        <div class="button-area">
+
+            <div class="row justify-content-center text-center">
+
+                <div class="col-md-3 col-6">
+                    <button class="btn btn-outline-secondary operation-btn" onclick="checkVowels()">Check Vowels</button>
+                </div>
+
+                <div class="col-md-3 col-6">
+                    <button class="btn btn-outline-secondary operation-btn" onclick="checkConsonants()">Check Consonants</button>
+                </div>
+
+                <div class="col-md-3 col-6">
+                    <button class="btn btn-outline-secondary operation-btn" onclick="countSpaces()">Count Spaces</button>
+                </div>
+
+                <div class="col-md-3 col-6">
+                    <button class="btn btn-outline-secondary operation-btn" onclick="countNewLines()">Count New Lines</button>
+                </div>
+
+                <div class="col-md-3 col-6">
+                    <button class="btn btn-outline-secondary operation-btn" onclick="convertSmallCase()">Convert to Small Case</button>
+                </div>
+
+                <div class="col-md-3 col-6">
+                    <button class="btn btn-outline-secondary operation-btn" onclick="capitalise()">Capitalise</button>
+                </div>
+
+                <div class="col-md-3 col-6">
+                    <button class="btn btn-outline-secondary operation-btn" onclick="titleCase()">Title Case</button>
+                </div>
+
+                <div class="col-md-3 col-6">
+                    <button class="btn btn-outline-secondary operation-btn" onclick="checkPalindrome()">Check Palindrome</button>
+                </div>
+
+                <div class="col-md-3 col-6">
+                    <button class="btn btn-dark operation-btn" onclick="extractFirstWord()">Extract First Word</button>
+                </div>
+
+                <div class="col-md-3 col-6">
+                    <button class="btn btn-outline-secondary operation-btn" onclick="replaceSpaces()">Replace Spaces with Hyphens</button>
+                </div>
+
+                <div class="col-md-3 col-6">
+                    <button class="btn btn-outline-secondary operation-btn" onclick="reverseCharacters()">Reverse Characters</button>
+                </div>
+
+                <div class="col-md-3 col-6">
+                    <button class="btn btn-outline-secondary operation-btn" onclick="sortWords()">Sort the Words</button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        function getText() {
+            return document.getElementById("inputpara").value;
+        }
+
+        function showResult(value) {
+            document.getElementById("result").textContent = value;
+        }
+
+        // Check Vowels
+        function checkVowels() {
+            let text = getText();
+            let count = (text.match(/[aeiou]/gi) || []).length;
+            showResult("Total Vowels: " + count);
+        }
+
+        // Check Consonants
+        function checkConsonants() {
+            let text = getText();
+            let count = (text.match(/[bcdfghjklmnpqrstvwxyz]/gi) || []).length;
+            showResult("Total Consonants: " + count);
+        }
+
+        // Count Spaces
+        function countSpaces() {
+            let text = getText();
+            let count = (text.match(/ /g) || []).length;
+            showResult("Total Spaces: " + count);
+        }
+
+        // Count New Lines
+        function countNewLines() {
+            let text = getText();
+            let count = (text.match(/\n/g) || []).length;
+            showResult("Total New Lines: " + count);
+        }
+
+        // Convert to Small Case
+        function convertSmallCase() {
+            let text = getText();
+            showResult(text.toLowerCase());
+        }
+
+        // Capitalise
+        function capitalise() {
+            let text = getText();
+            let result = text.charAt(0).toUpperCase() + text.slice(1);
+            showResult(result);
+        }
+
+        // Title Case
+        function titleCase() {
+            let text = getText();
+            let result = text.toLowerCase().replace(/\b[a-z]/g, function(letter) {
+                return letter.toUpperCase();
+            });
+            showResult(result);
+        }
+
+        // Check Palindrome
+        function checkPalindrome() {
+            let text = getText().toLowerCase().replace(/[^a-z0-9]/g, "");
+            let reversed = text.split("").reverse().join("");
+
+            if (text === reversed && text.length > 0) {
+                showResult("The given string is a Palindrome.");
+            } else {
+                showResult("The given string is not a Palindrome.");
+            }
+        }
+
+        // Extract First Word
+        function extractFirstWord() {
+            let text = getText().trim();
+            let result = text.split(/\s+/)[0] || "";
+            showResult("First Word: " + result);
+        }
+
+        // Replace Spaces with Hyphens
+        function replaceSpaces() {
+            let text = getText();
+            let result = text.replace(/ /g, "-");
+            showResult(result);
+        }
+
+        // Reverse Characters
+        function reverseCharacters() {
+            let text = getText();
+            let result = text.split("").reverse().join("");
+            showResult(result);
+        }
+
+        // Sort Words
+        function sortWords() {
+            let text = getText().trim();
+
+            if (text === "") {
+                showResult("Please enter some text.");
+                return;
+            }
+
+            let words = text.split(/\s+/);
+            words.sort(function(a, b) {
+                return a.localeCompare(b);
+            });
+
+            showResult(words.join(" "));
+        }
+    </script>
+
+</body>
+</html>
