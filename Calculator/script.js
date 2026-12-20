@@ -1,123 +1,71 @@
 
-let display = document.getElementById("display");
-let previousDisplay = document.getElementById("previousDisplay");
+const num1Elmt = document.getElementById("num1");
+const num2Elmt = document.getElementById("num2");
+const resultElmt = document.getElementById("result");
 
-let firstNumber = "";
-let operator = "";
-let isNewNumber = false;
+const calculator = {
+    n1: 0,
+    n2: 0,
 
-function addNumber(number) {
-    if (display.value === "Error") {
-        clearDisplay();
+    addition: function() {
+        return this.n1 + this.n2;
+    },
+
+    subtraction: function() {
+        return this.n1 - this.n2;
+    },
+
+    multiplication: function() {
+        return this.n1 * this.n2;
+    },
+
+    division: function() {
+        if (this.n2 === 0) {
+            return "Cannot divide by zero";
+        }
+
+        return this.n1 / this.n2;
+    }
+};
+
+function getNumbers() {
+    if (num1Elmt.value === "" || num2Elmt.value === "") {
+        resultElmt.textContent = "Please enter both numbers";
+        return false;
     }
 
-    if (isNewNumber) {
-        display.value = "0";
-        isNewNumber = false;
-    }
+    calculator.n1 = Number(num1Elmt.value);
+    calculator.n2 = Number(num2Elmt.value);
 
-    if (number === "." && display.value.includes(".")) {
-        return;
-    }
-
-    if (display.value === "0" && number !== ".") {
-        display.value = number;
-    } else {
-        display.value += number;
-    }
+    return true;
 }
 
-function chooseOperator(selectedOperator) {
-    if (display.value === "Error") {
-        return;
+document.getElementById("add").addEventListener("click", function() {
+    if (getNumbers()) {
+        resultElmt.textContent = calculator.addition();
     }
+});
 
-    if (operator !== "" && !isNewNumber) {
-        calculateResult();
+document.getElementById("sub").addEventListener("click", function() {
+    if (getNumbers()) {
+        resultElmt.textContent = calculator.subtraction();
     }
+});
 
-    firstNumber = display.value;
-    operator = selectedOperator;
-
-    previousDisplay.textContent = firstNumber + " " + selectedOperator;
-    isNewNumber = true;
-}
-
-function calculateResult() {
-    if (operator === "" || isNewNumber || display.value === "Error") {
-        return;
+document.getElementById("mul").addEventListener("click", function() {
+    if (getNumbers()) {
+        resultElmt.textContent = calculator.multiplication();
     }
+});
 
-    let secondNumber = Number(display.value);
-    let num1 = Number(firstNumber);
-    let result;
-
-    switch (operator) {
-        case "+":
-            result = num1 + secondNumber;
-            break;
-
-        case "-":
-            result = num1 - secondNumber;
-            break;
-
-        case "*":
-            result = num1 * secondNumber;
-            break;
-
-        case "/":
-            result = secondNumber === 0 ? "Error" : num1 / secondNumber;
-            break;
+document.getElementById("div").addEventListener("click", function() {
+    if (getNumbers()) {
+        resultElmt.textContent = calculator.division();
     }
+});
 
-    if (typeof result === "number") {
-        result = Number(result.toPrecision(12));
-    }
-
-    previousDisplay.textContent = firstNumber + " " + operator + " " + secondNumber + " =";
-    display.value = String(result);
-
-    firstNumber = "";
-    operator = "";
-    isNewNumber = true;
-}
-
-function clearDisplay() {
-    display.value = "0";
-    previousDisplay.textContent = "";
-
-    firstNumber = "";
-    operator = "";
-    isNewNumber = false;
-}
-
-function deleteNumber() {
-    if (isNewNumber || display.value === "Error") {
-        display.value = "0";
-        isNewNumber = false;
-        return;
-    }
-
-    display.value = display.value.slice(0, -1);
-
-    if (display.value === "" || display.value === "-") {
-        display.value = "0";
-    }
-}
-
-function calculatePercentage() {
-    if (display.value === "Error") {
-        return;
-    }
-
-    display.value = String(Number(display.value) / 100);
-    isNewNumber = false;
-}
-
-function changeSign() {
-    if (display.value === "Error" || display.value === "0") {
-        return;
-    }
-
-    display.value = String(Number(display.value) * -1);
-}
+document.getElementById("clear").addEventListener("click", function() {
+    num1Elmt.value = "";
+    num2Elmt.value = "";
+    resultElmt.textContent = "0";
+});
