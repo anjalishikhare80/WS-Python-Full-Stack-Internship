@@ -1,5 +1,4 @@
 
-// Task 1: Print a Square of Asterisks
 function printSquare(n) {
     for (let i = 1; i <= n; i++) {
         let row = "";
@@ -10,7 +9,6 @@ function printSquare(n) {
     }
 }
 
-// Task 2: Print a Right-Angled Triangle
 function printTriangle(n) {
     for (let i = 1; i <= n; i++) {
         let row = "";
@@ -21,7 +19,6 @@ function printTriangle(n) {
     }
 }
 
-// Task 3: Print an Inverted Right-Angled Triangle
 function printInvertedTriangle(n) {
     for (let i = n; i >= 1; i--) {
         let row = "";
@@ -32,7 +29,6 @@ function printInvertedTriangle(n) {
     }
 }
 
-// Task 4: Print a Pyramid
 function printPyramid(n) {
     for (let i = 1; i <= n; i++) {
         let row = " ".repeat(n - i);
@@ -43,7 +39,6 @@ function printPyramid(n) {
     }
 }
 
-// Task 5: Print a Diamond
 function printDiamond(n) {
     for (let i = 1; i <= n; i++) {
         let row = " ".repeat(n - i);
@@ -62,7 +57,6 @@ function printDiamond(n) {
     }
 }
 
-// Task 6: Number Pyramid
 function printNumberPyramid(n) {
     for (let i = 1; i <= n; i++) {
         let row = "";
@@ -73,7 +67,6 @@ function printNumberPyramid(n) {
     }
 }
 
-// Task 7: Pascal's Triangle
 function printPascalsTriangle(n) {
     let previousRow = [];
 
@@ -93,7 +86,6 @@ function printPascalsTriangle(n) {
     }
 }
 
-// Task 8: Hollow Square
 function printHollowSquare(n) {
     for (let i = 1; i <= n; i++) {
         let row = "";
@@ -110,7 +102,6 @@ function printHollowSquare(n) {
     }
 }
 
-// Task 9: Hourglass Pattern
 function printHourglass(n) {
     for (let i = n; i >= 1; i--) {
         let row = " ".repeat(n - i);
@@ -129,7 +120,6 @@ function printHourglass(n) {
     }
 }
 
-// Task 10: Zig-Zag Pattern
 function printZigZag(n) {
     if (n < 2) {
         console.log("*");
@@ -156,45 +146,57 @@ function printZigZag(n) {
     }
 }
 
-// Run Selected Task
-let choice = Number(prompt("Enter Task Number (1-10):"));
-let n = Number(prompt("Enter the value of n:"));
+const readline = require("readline");
 
-if (!Number.isInteger(n) || n < 1 || !Number.isInteger(choice) || choice < 1 || choice > 10) {
-    console.log("Please enter a valid task number and a positive integer.");
-} else {
-    console.log("Pattern Assignment - Task " + choice);
+const rl = readline.createInterface({
+    input: process.stdin,
+    output: process.stdout
+});
 
-    switch (choice) {
-        case 1:
-            printSquare(n);
-            break;
-        case 2:
-            printTriangle(n);
-            break;
-        case 3:
-            printInvertedTriangle(n);
-            break;
-        case 4:
-            printPyramid(n);
-            break;
-        case 5:
-            printDiamond(n);
-            break;
-        case 6:
-            printNumberPyramid(n);
-            break;
-        case 7:
-            printPascalsTriangle(n);
-            break;
-        case 8:
-            printHollowSquare(n);
-            break;
-        case 9:
-            printHourglass(n);
-            break;
-        case 10:
-            printZigZag(n);
-            break;
-    }
-}
+rl.question("Enter Task Number (1-10): ", function(choice) {
+    rl.question("Enter the value of n: ", function(value) {
+        choice = Number(choice);
+        let n = Number(value);
+
+        if (!Number.isInteger(n) || n < 1 || !Number.isInteger(choice) || choice < 1 || choice > 10) {
+            console.log("Please enter a valid task number and a positive integer.");
+        } else {
+            console.log("\nPattern Assignment - Task " + choice + "\n");
+
+            switch (choice) {
+                case 1:
+                    printSquare(n);
+                    break;
+                case 2:
+                    printTriangle(n);
+                    break;
+                case 3:
+                    printInvertedTriangle(n);
+                    break;
+                case 4:
+                    printPyramid(n);
+                    break;
+                case 5:
+                    printDiamond(n);
+                    break;
+                case 6:
+                    printNumberPyramid(n);
+                    break;
+                case 7:
+                    printPascalsTriangle(n);
+                    break;
+                case 8:
+                    printHollowSquare(n);
+                    break;
+                case 9:
+                    printHourglass(n);
+                    break;
+                case 10:
+                    printZigZag(n);
+                    break;
+            }
+        }
+
+        rl.close();
+    });
+});
