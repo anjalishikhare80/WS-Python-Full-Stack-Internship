@@ -78,5 +78,4 @@ while True:
                 else:
                     print("Cannot perform floor division by zero")
 
-    else:
-        print("Invalid choice")
+
